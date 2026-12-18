@@ -22,21 +22,21 @@ defaultContentLanguageInSubdir = false
 [languages.de.menu]
   [[languages.de.menu.main]]
     name = 'Impressum'
-    url = '/impressum/'
+    url = '/enzojerezfilmmaker/impressum/'
     weight = 90
   [[languages.de.menu.main]]
     name = 'Datenschutz'
-    url = '/datenschutz/'
+    url = '/enzojerezfilmmaker/datenschutz/'
     weight = 91
 
 [languages.en.menu]
   [[languages.en.menu.main]]
     name = 'Imprint'
-    url = '/impressum/'
+    url = '/enzojerezfilmmaker/en/impressum/'
     weight = 90
   [[languages.en.menu.main]]
     name = 'Privacy'
-    url = '/datenschutz/'
+    url = '/enzojerezfilmmaker/en/datenschutz/'
     weight = 91
 
 [languages.es.menu]
