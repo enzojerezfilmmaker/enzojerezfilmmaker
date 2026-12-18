@@ -1,9 +1,20 @@
 ---
 title: "Workshops"
+description: "Talleres prácticos de narración audiovisual y creación de contenido en Berlín."
 ---
 
-I offer auteur filmmaking workshops for adults who want to learn how to create audiovisual work to professional technical standards.
+# Workshops
 
-The workshops are designed for people who may not have a technical background in filmmaking or an established artistic career, but who have a desire to tell stories through the moving image.
+Talleres intensivos enfocados en narrativa visual, dirección, edición y presencia en redes sociales con mirada cinematográfica.
 
-Through a practical and creative approach, participants explore the process of developing and producing short fiction films and documentaries, from the first idea to the finished work.
+## Qué trabajamos
+* Estructura de historias cortas y piezas para plataformas digitales.
+* Ritmo, encuadre, luz y sonido en producciones ágiles.
+* Criterio editorial para construir una marca reconocible.
+
+## Formato
+* Sesiones presenciales en **Berlín** y formatos reducidos bajo consulta.
+* Grupos pequeños con revisión práctica de piezas.
+
+## Contacto
+¿Quieres organizar un taller o consultar fechas? Escribe desde la sección de contacto.
