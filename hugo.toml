@@ -18,3 +18,32 @@ defaultContentLanguageInSubdir = false
     languageCode = 'es-ES'
     title = 'Enzo Jerez – Social Media con mirada cinematográfica'
     weight = 3
+[languages.de.menu]
+  [[languages.de.menu.main]]
+    name = 'Impressum'
+    url = '/impressum/'
+    weight = 90
+  [[languages.de.menu.main]]
+    name = 'Datenschutz'
+    url = '/datenschutz/'
+    weight = 91
+
+[languages.en.menu]
+  [[languages.en.menu.main]]
+    name = 'Imprint'
+    url = '/impressum/'
+    weight = 90
+  [[languages.en.menu.main]]
+    name = 'Privacy'
+    url = '/datenschutz/'
+    weight = 91
+
+[languages.es.menu]
+  [[languages.es.menu.main]]
+    name = 'Aviso legal'
+    url = '/impressum/'
+    weight = 90
+  [[languages.es.menu.main]]
+    name = 'Privacidad'
+    url = '/datenschutz/'
+    weight = 91
