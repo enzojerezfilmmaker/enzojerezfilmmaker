@@ -15,5 +15,5 @@ E-Mail: enzoandresjerezaraya@gmail.com
 
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
-[Tu Nombre Completo]
-[Tu Dirección en Berlín]
+Enzo Jerez
+Kopenhagener Str. 34  13407 Berlin
