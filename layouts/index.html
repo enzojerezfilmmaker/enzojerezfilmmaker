@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ .Site.Language.Lang }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Enzo Jerez — Filmmaker</title>
+    <title>{{ .Site.Title }}</title>
 
     <style>
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -32,6 +32,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 24px;
             z-index: 10;
         }
 
@@ -39,15 +40,25 @@
             font-size: 1.1rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 32px;
         }
 
         nav ul {
             display: flex;
-            gap: 30px;
+            gap: 26px;
             list-style: none;
+            flex-wrap: wrap;
         }
 
-        nav a {
+        nav a,
+        .lang-switch a,
+        footer a {
             color: #f2f2f2;
             text-decoration: none;
             font-family: Arial, sans-serif;
@@ -56,8 +67,30 @@
             text-transform: uppercase;
         }
 
-        nav a:hover {
+        nav a:hover,
+        .lang-switch a:hover,
+        footer a:hover {
             opacity: 0.6;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            white-space: nowrap;
+        }
+
+        .lang-switch .is-active {
+            opacity: 1;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .lang-switch .sep {
+            opacity: 0.35;
         }
 
         .hero {
@@ -102,25 +135,35 @@
             opacity: 0.65;
         }
 
-        .scroll {
-            position: absolute;
-            bottom: 35px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: Arial, sans-serif;
-            font-size: 0.7rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            opacity: 0.5;
+        footer {
+            padding: 36px 5%;
+            border-top: 1px solid rgba(242, 242, 242, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
         }
 
-        @media (max-width: 700px) {
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
             nav {
-                padding: 25px 6%;
+                padding: 22px 6%;
+                flex-wrap: wrap;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+                gap: 14px;
             }
 
             nav ul {
-                gap: 15px;
+                gap: 14px;
             }
 
             nav a {
@@ -131,57 +174,67 @@
                 font-size: 0.9rem;
             }
         }
-
-        .film:not(:last-child) {
-            margin-bottom: 180px;
-        }
-
-        .work,
-        .about {
-            padding-left: 80px;
-            padding-right: 80px;
-        }
     </style>
 </head>
 
 <body>
+    {{ $lang := .Site.Language.Lang }}
+    {{ $home := .Site.Home.RelPermalink }}
 
     <nav>
         <div class="logo">Enzo Jerez</div>
 
-        <ul>
-            <li><a href="{{ "" | relURL }}">Home</a></li>
-            <li><a href="{{ "work/" | relURL }}">Work</a></li>
-            <li><a href="{{ "workshops/" | relURL }}">Workshops</a></li>
-        
-            <li><a href="{{ "mentoring/" | relURL }}">Mentoring</a></li>
-<li><a href="{{ "asesorias/" | relURL }}">Consulting</a></li>
-<li><a href="{{ "beratung/" | relURL }}">Beratung (DE)</a></li>
+        <div class="nav-right">
+            <ul>
+                <li><a href="{{ $home }}">{{ if eq $lang "de" }}Start{{ else if eq $lang "es" }}Inicio{{ else }}Home{{ end }}</a></li>
+                <li><a href="{{ printf "%swork/" $home }}">{{ if eq $lang "de" }}Arbeiten{{ else if eq $lang "es" }}Proyectos{{ else }}Work{{ end }}</a></li>
+                <li><a href="{{ printf "%sworkshops/" $home }}">{{ if eq $lang "de" }}Workshops{{ else if eq $lang "es" }}Talleres{{ else }}Workshops{{ end }}</a></li>
+                <li><a href="{{ printf "%smentoring/" $home }}">{{ if eq $lang "de" }}Mentoring{{ else if eq $lang "es" }}Mentoría{{ else }}Mentoring{{ end }}</a></li>
+                <li><a href="{{ printf "%sconsulting/" $home }}">{{ if eq $lang "de" }}Beratung{{ else if eq $lang "es" }}Asesorías{{ else }}Consulting{{ end }}</a></li>
+                <li><a href="{{ printf "%stestimonials/" $home }}">{{ if eq $lang "de" }}Stimmen{{ else if eq $lang "es" }}Testimonios{{ else }}Testimonials{{ end }}</a></li>
+                <li><a href="{{ printf "%sabout/" $home }}">{{ if eq $lang "de" }}Über{{ else if eq $lang "es" }}Sobre mí{{ else }}About{{ end }}</a></li>
+                <li><a href="{{ printf "%scontact/" $home }}">{{ if eq $lang "de" }}Kontakt{{ else if eq $lang "es" }}Contacto{{ else }}Contact{{ end }}</a></li>
+            </ul>
 
-            <li><a href="{{ "testimonials/" | relURL }}">Testimonials</a></li>
-            <li><a href="{{ "about/" | relURL }}">About</a></li>
-            <li><a href="{{ "contact/" | relURL }}">Contact</a></li>
-        </ul>
+            <div class="lang-switch" aria-label="Language switcher">
+                {{- range $i, $t := .Translations -}}
+                    {{- if $i }}<span class="sep">|</span>{{ end -}}
+                    <a href="{{ $t.RelPermalink }}" class="{{ if eq $t.Lang $lang }}is-active{{ end }}">{{ upper $t.Lang }}</a>
+                {{- else -}}
+                    {{- range $i, $l := .Site.Languages -}}
+                        {{- if $i }}<span class="sep">|</span>{{ end -}}
+                        {{- $target := index $.Site.Home.AllTranslations $i -}}
+                        <a href="{{ if $target }}{{ $target.RelPermalink }}{{ else }}{{ $home }}{{ end }}" class="{{ if eq $l.Lang $lang }}is-active{{ end }}">{{ upper $l.Lang }}</a>
+                    {{- end -}}
+                {{- end -}}
+            </div>
+        </div>
     </nav>
 
     <main>
         <section class="hero">
             <div class="hero-content">
-                <div class="eyebrow">Filmmaker · Audiovisual Artist</div>
+                <div class="eyebrow">
+                    {{ if eq $lang "de" }}Filmemacher · Audiovisueller Künstler{{ else if eq $lang "es" }}Cineasta · Artista audiovisual{{ else }}Filmmaker · Audiovisual Artist{{ end }}
+                </div>
 
                 <h1>Enzo Jerez</h1>
 
                 <div class="subtitle">
-                    Film · Documentary · Visual Storytelling
+                    {{ if eq $lang "de" }}Social Media mit filmischem Blick · Berlin{{ else if eq $lang "es" }}Social Media cinematográfico · Berlín{{ else }}Cinematic Social Media · Berlin{{ end }}
                 </div>
             </div>
-
         </section>
-
-
     </main>
+
+    <footer>
+        <div class="lang-switch">
+            <span>© {{ now.Year }} Enzo Jerez · Berlin</span>
+        </div>
+        <div class="footer-links">
+            <a href="{{ printf "%simpressum/" $home }}">Impressum</a>
+            <a href="{{ printf "%sdatenschutz/" $home }}">Datenschutzerklärung</a>
+        </div>
+    </footer>
 </body>
 </html>
-
-
-
