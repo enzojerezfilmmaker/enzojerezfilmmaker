@@ -51,7 +51,7 @@
 
         nav ul {
             display: flex;
-            gap: 26px;
+            gap: 24px;
             list-style: none;
             flex-wrap: wrap;
         }
@@ -62,7 +62,7 @@
             color: #f2f2f2;
             text-decoration: none;
             font-family: Arial, sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
@@ -78,7 +78,7 @@
             align-items: center;
             gap: 8px;
             font-family: Arial, sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             letter-spacing: 0.12em;
             white-space: nowrap;
         }
@@ -186,26 +186,22 @@
 
         <div class="nav-right">
             <ul>
-                <li><a href="{{ $home }}">{{ if eq $lang "de" }}Start{{ else if eq $lang "es" }}Inicio{{ else }}Home{{ end }}</a></li>
-                <li><a href="{{ printf "%swork/" $home }}">{{ if eq $lang "de" }}Arbeiten{{ else if eq $lang "es" }}Proyectos{{ else }}Work{{ end }}</a></li>
-                <li><a href="{{ printf "%sworkshops/" $home }}">{{ if eq $lang "de" }}Workshops{{ else if eq $lang "es" }}Talleres{{ else }}Workshops{{ end }}</a></li>
-                <li><a href="{{ printf "%smentoring/" $home }}">{{ if eq $lang "de" }}Mentoring{{ else if eq $lang "es" }}Mentoría{{ else }}Mentoring{{ end }}</a></li>
-                <li><a href="{{ printf "%sconsulting/" $home }}">{{ if eq $lang "de" }}Beratung{{ else if eq $lang "es" }}Asesorías{{ else }}Consulting{{ end }}</a></li>
-                <li><a href="{{ printf "%stestimonials/" $home }}">{{ if eq $lang "de" }}Stimmen{{ else if eq $lang "es" }}Testimonios{{ else }}Testimonials{{ end }}</a></li>
-                <li><a href="{{ printf "%sabout/" $home }}">{{ if eq $lang "de" }}Über{{ else if eq $lang "es" }}Sobre mí{{ else }}About{{ end }}</a></li>
-                <li><a href="{{ printf "%scontact/" $home }}">{{ if eq $lang "de" }}Kontakt{{ else if eq $lang "es" }}Contacto{{ else }}Contact{{ end }}</a></li>
+                <li><a href="{{ "" | relURL }}">Home</a></li>
+                <li><a href="{{ "work/" | relURL }}">Work</a></li>
+                <li><a href="{{ "workshops/" | relURL }}">Workshops</a></li>
+                <li><a href="{{ "mentoring/" | relURL }}">Mentoring</a></li>
+                <li><a href="{{ "beratung/" | relURL }}">Beratung (DE)</a></li>
+                <li><a href="{{ "asesorias/" | relURL }}">Asesorías (ES)</a></li>
+                <li><a href="{{ "testimonials/" | relURL }}">Testimonials</a></li>
+                <li><a href="{{ "about/" | relURL }}">About</a></li>
+                <li><a href="{{ "contact/" | relURL }}">Contact</a></li>
             </ul>
 
             <div class="lang-switch" aria-label="Language switcher">
-                {{- range $i, $t := .Translations -}}
+                {{- range $i, $l := .Site.Languages -}}
                     {{- if $i }}<span class="sep">|</span>{{ end -}}
-                    <a href="{{ $t.RelPermalink }}" class="{{ if eq $t.Lang $lang }}is-active{{ end }}">{{ upper $t.Lang }}</a>
-                {{- else -}}
-                    {{- range $i, $l := .Site.Languages -}}
-                        {{- if $i }}<span class="sep">|</span>{{ end -}}
-                        {{- $target := index $.Site.Home.AllTranslations $i -}}
-                        <a href="{{ if $target }}{{ $target.RelPermalink }}{{ else }}{{ $home }}{{ end }}" class="{{ if eq $l.Lang $lang }}is-active{{ end }}">{{ upper $l.Lang }}</a>
-                    {{- end -}}
+                    {{- $target := index $.Site.Home.AllTranslations $i -}}
+                    <a href="{{ if $target }}{{ $target.RelPermalink }}{{ else }}{{ $home }}{{ end }}" class="{{ if eq $l.Lang $lang }}is-active{{ end }}">{{ upper $l.Lang }}</a>
                 {{- end -}}
             </div>
         </div>
@@ -232,8 +228,8 @@
             <span>© {{ now.Year }} Enzo Jerez · Berlin</span>
         </div>
         <div class="footer-links">
-            <a href="{{ printf "%simpressum/" $home }}">Impressum</a>
-            <a href="{{ printf "%sdatenschutz/" $home }}">Datenschutzerklärung</a>
+            <a href="{{ "impressum/" | relURL }}">Impressum</a>
+            <a href="{{ "datenschutz/" | relURL }}">Datenschutzerklärung</a>
         </div>
     </footer>
 </body>
